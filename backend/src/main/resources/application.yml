@@ -1,0 +1,39 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ai-code-reviewer
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/ai_code_reviewer?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+    username: root
+    password: Akshay@123
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQLDialect
+
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+
+app:
+  jwt:
+    secret: "${JWT_SECRET:ChangeThisSuperSecretKeyForJwtSigningToSomethingLongAndRandom123456}"
+    expiration-ms: ${JWT_EXPIRATION_MS:86400000} # 24h
+
+  openai:
+    api-key: ca54899d-f658-4b6d-af1e-cc295febea15
+    api-url: https://api.sambanova.ai/v1/chat/completions
+    model: Meta-Llama-3.3-70B-Instruct
+
+  cors:
+    allowed-origins: "${CORS_ORIGINS:http://localhost:5173}"
